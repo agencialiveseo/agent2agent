@@ -31,8 +31,8 @@ O projeto é um monorepo com dois pacotes principais. Cada agente precisa ser in
 
 1.  **Clone o repositório:**
     ```bash
-    git clone <URL_DO_SEU_REPOSITORIO>
-    cd <NOME_DO_DIRETORIO>
+    git clone https://github.com/agencialiveseo/agent2agent
+    cd agent2agent
     ```
 
 2.  **Crie um arquivo `.env`** no diretório `a2a_protocol/`. Este arquivo será usado por ambos os agentes.
