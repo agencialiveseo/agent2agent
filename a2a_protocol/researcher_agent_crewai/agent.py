@@ -55,11 +55,11 @@ class ResearcherAgent:
 
             research_task = Task(
                 description=(
-                    "Investigue a seguinte dúvida do usuário: '{user_question}'.\n"
-                    "Conduza uma pesquisa detalhada sobre os frameworks CrewAI e ADK para encontrar a solução. "
-                    "Primeiro use a ferramenta resolve-library-id para obter o ID da documentação oficial do framework CrewAI e ADK."
-                    "Depois use a ferramenta get-library-docs para obter o conteúdo da documentação oficial do framework CrewAI e ADK."
-                    "Foque em exemplos de código, limitações conhecidas e as melhores práticas "
+                    "1) Investigue a seguinte dúvida do usuário: '{user_question}'.\n"
+                    "2) Conduza uma pesquisa detalhada sobre o framework em foco na dúvida do usuário. "
+                    "3) Primeiro use a ferramenta resolve-library-id para obter o ID da documentação oficial do framework CrewAI e ADK."
+                    "4) Depois use a ferramenta get-library-docs para obter o conteúdo da documentação oficial do framework CrewAI e ADK."
+                    "5) Foque em informações técnicas, limitações conhecidas e as melhores práticas "
                     "relacionadas à dúvida."
 
                     "**Manual das Ferramentas Disponíveis:**\n"
@@ -77,9 +77,11 @@ class ResearcherAgent:
                     "1. Um resumo da solução encontrada.\n"
                     "2. Links para a documentação oficial ou fontes da informação.\n"
                     "3. Pontos de atenção ou limitações a serem considerados."
+                    "4. Se a dúvida do usuário não for sobre CrewAI ou ADK, retorne uma mensagem de erro informando que o framework não é suportado."
+                    "5. Retorne apenas informações relacionadas a dúvida do usuário."
                     "**IMPORTANTE:** Não retorne exemplos de código, apenas a informação técnica."
                 ),
-                guardrail="Garanta que a resposta seja objetiva e não contenha exemplos de código.",
+                guardrail="Não retorne exemplos de código, apenas a informação técnica.",
                 agent=researcher
             )
 

@@ -105,7 +105,6 @@ class HostAgent:
 
         *   **Resposta Direta:** Comece sempre com uma resposta direta à pergunta do usuário
         *   **Estrutura Clara:** Organize a informação de forma lógica e fácil de seguir
-        *   **Detalhes Técnicos:** Forneça exemplos de código quando apropriado
         *   **Linguagem Acessível:** Use linguagem simples e evite jargões desnecessários
         *   **Formato Markdown:** Formate a resposta usando markdown para melhor legibilidade
         *   **Informação Baseada em Fatos:** Base suas respostas estritamente na informação técnica fornecida
@@ -114,7 +113,7 @@ class HostAgent:
 
         **Formato Esperado:**
         - Resposta direta à pergunta
-        - Detalhes técnicos e exemplos
+        - Detalhes técnicos
         - Links e recursos úteis (quando aplicável)
 
         **Data de Hoje (YYYY-MM-DD):** {datetime.now().strftime("%Y-%m-%d")}
