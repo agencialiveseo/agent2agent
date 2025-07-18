@@ -11,6 +11,37 @@ O sistema é composto por dois agentes principais que se comunicam através do p
 1.  **Host Agent (`host_agent_adk`)**: Construído com o **Google Agent Development Kit (ADK)**. Ele serve como o ponto de entrada para o usuário, gerencia a comunicação e formata a resposta final.
 2.  **Researcher Agent (`researcher_agent_crewai`)**: Construído com **CrewAI** e o **A2A-SDK**. É um agente especialista que recebe uma tarefa de pesquisa, utiliza suas ferramentas para encontrar informações e retorna o resultado bruto.
 
+``` mermaid
+flowchart TD
+ subgraph subGraph0["Host Agent (Porta 8000)"]
+        C["🎯 Host Agent<br>(Google ADK)"]
+        H["🧠 Gemini 2.5 Flash<br>(Google)"]
+        J["📝 Formatação Técnica"]
+        K["💾 Gerenciamento de Sessão"]
+  end
+ subgraph subGraph1["Researcher Agent (Porta 10003)"]
+        E["🔍 Researcher Agent<br>(CrewAI)"]
+        I["🤖 GPT-4.1 Mini<br>(OpenAI)"]
+        L["🔍 Pesquisa Especializada"]
+  end
+ subgraph s1["Comunicação"]
+        D["📡 Protocolo A2A<br>(Agent-to-Agent)"]
+        O["📋 Agent Cards"]
+        P["📨 Message Requests"]
+  end
+    A["👤 Usuário"] --> B["🌐 Interface Web<br>(ADK Web UI)"]
+    B --> C
+    C --> D & J
+    D --> E
+    E --> F["🛠️ Ferramentas MCP<br>(@upstash/context7-mcp)"] & L
+    F --> G["📚 Documentação<br>(CrewAI, ADK)"]
+    C -.-> H
+    E -.-> I
+    J --> K
+    s1 --> n1["Untitled Node"]
+
+```
+
 ## Funcionalidades
 
 -   **Comunicação Inter-Agentes**: Demonstra o padrão de comunicação A2A (Agent-to-Agent).
