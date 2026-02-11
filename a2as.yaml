@@ -1,0 +1,178 @@
+manifest:
+  version: "0.1.3"
+  schema: https://a2as.org/cert/schema
+  subject:
+    name: agencialiveseo/agent2agent
+    source: https://github.com/agencialiveseo/agent2agent
+    branch: master
+    commit: "2760929c"
+    scope: [a2a_protocol/host_agent_adk/host/agent.py, a2a_protocol/host_agent_adk/host/remote_agent_connection.py]
+  issued:
+    by: A2AS.org
+    at: '2026-02-11T16:54:37Z'
+    url: https://a2as.org/certified/agents/agencialiveseo/agent2agent
+  signatures:
+    digest: sha256:mYnxNHI__0qpwTlMTvXfdKdVHiCTgML6nlaKEmI71tc
+    key: ed25519:cBGoYmo9s9lutB-EPfZYxRVSE_Jacr73Fy5ikGLvQcM
+    sig: ed25519:d-zx6kYItHiwIgtjBmtcHDHKOcg0mo8MVR3G96PMuh4lY6BP3cLaMablfo644lx2D1XVcxmbSrJUHMXpnytJDg
+
+agents:
+  agent.create_agent:
+    type: factory
+    models: [gemini-2.5-flash]
+    tools: [send_message]
+    params:
+      name: Technical_Communication_Expert
+      instruction: self.root_instruction
+      description: Especialista em comunicação técnica que formata informações brutas em respostas claras e concisas para
+        desenvolvedores.
+      function: create_agent
+
+models:
+  gemini-2.5-flash:
+    type: literal
+    agents: [agent.create_agent]
+
+tools:
+  send_message:
+    type: function
+    agents: [agent.create_agent]
+    params:
+      module: self.send_message
+      description: Envia uma tarefa para um agente remoto.
+
+imports:
+  A2ACardResolver: a2a.client.A2ACardResolver
+  A2AClient: a2a.client.A2AClient
+  A2AStarletteApplication: a2a.server.apps.A2AStarletteApplication
+  Agent: google.adk.Agent
+  AgentCapabilities: a2a.types.AgentCapabilities
+  AgentCard: a2a.types.AgentCard
+  AgentExecutor: a2a.server.agent_execution.AgentExecutor
+  AgentSkill: a2a.types.AgentSkill
+  Any: typing.Any
+  asyncio: asyncio
+  AsyncIterable: typing.AsyncIterable
+  Callable: typing.Callable
+  datetime: datetime.datetime
+  DefaultRequestHandler: a2a.server.request_handlers.DefaultRequestHandler
+  EventQueue: a2a.server.events.EventQueue
+  httpx: httpx
+  InMemoryArtifactService: google.adk.artifacts.InMemoryArtifactService
+  InMemoryMemoryService: google.adk.memory.in_memory_memory_service.InMemoryMemoryService
+  InMemorySessionService: google.adk.sessions.InMemorySessionService
+  InMemoryTaskStore: a2a.server.tasks.InMemoryTaskStore
+  InternalError: a2a.types.InternalError
+  InvalidParamsError: a2a.types.InvalidParamsError
+  json: json
+  List: typing.List
+  load_dotenv: dotenv.load_dotenv
+  logging: logging
+  MessageSendParams: a2a.types.MessageSendParams
+  nest_asyncio: nest_asyncio
+  os: os
+  Part: a2a.types.Part
+  ReadonlyContext: google.adk.agents.readonly_context.ReadonlyContext
+  RemoteAgentConnections: remote_agent_connection.RemoteAgentConnections
+  RequestContext: a2a.server.agent_execution.RequestContext
+  ResearcherAgent: agent.ResearcherAgent
+  ResearcherAgentExecutor: agent_executor.ResearcherAgentExecutor
+  root_agent: agent.root_agent
+  Runner: google.adk.runners.Runner
+  SendMessageRequest: a2a.types.SendMessageRequest
+  SendMessageResponse: a2a.types.SendMessageResponse
+  SendMessageSuccessResponse: a2a.types.SendMessageSuccessResponse
+  ServerError: a2a.utils.errors.ServerError
+  Task: a2a.types.Task
+  TaskArtifactUpdateEvent: a2a.types.TaskArtifactUpdateEvent
+  TaskStatusUpdateEvent: a2a.types.TaskStatusUpdateEvent
+  TaskUpdater: a2a.server.tasks.TaskUpdater
+  TextPart: a2a.types.TextPart
+  ToolContext: google.adk.tools.tool_context.ToolContext
+  types: google.genai.types
+  UnsupportedOperationError: a2a.types.UnsupportedOperationError
+  uuid: uuid
+  uvicorn: uvicorn
+
+functions:
+  __init__:
+    type: sync
+    module: a2a_protocol.host_agent_adk.host.remote_agent_connection
+    args: [self, agent_card, agent_url]
+  _async_init_components:
+    type: async
+    module: a2a_protocol.host_agent_adk.host.agent
+    args: [self, remote_agent_addresses]
+  _async_main:
+    type: async
+    module: a2a_protocol.host_agent_adk.host.agent
+  _get_initialized_host_agent_sync:
+    type: sync
+    module: a2a_protocol.host_agent_adk.host.agent
+  _validate_request:
+    type: sync
+    module: a2a_protocol.researcher_agent_crewai.agent_executor
+    args: [self, context]
+    params:
+      returns: bool
+  cancel:
+    type: async
+    module: a2a_protocol.researcher_agent_crewai.agent_executor
+    args: [self, context, event_queue]
+    params:
+      returns: None
+  create:
+    type: async
+    module: a2a_protocol.host_agent_adk.host.agent
+    args: [cls, remote_agent_addresses]
+  create_agent:
+    type: sync
+    module: a2a_protocol.host_agent_adk.host.agent
+    args: [self]
+    params:
+      returns: Agent
+  execute:
+    type: async
+    module: a2a_protocol.researcher_agent_crewai.agent_executor
+    args: [self, context, event_queue]
+    params:
+      returns: None
+  get_agent:
+    type: sync
+    module: a2a_protocol.host_agent_adk.host.remote_agent_connection
+    args: [self]
+    params:
+      returns: AgentCard
+  main:
+    type: sync
+    module: a2a_protocol.researcher_agent_crewai.__main__
+  root_instruction:
+    type: sync
+    module: a2a_protocol.host_agent_adk.host.agent
+    args: [self, context]
+    params:
+      returns: str
+  send_message:
+    type: async
+    module: a2a_protocol.host_agent_adk.host.remote_agent_connection
+    args: [self, message_request]
+    params:
+      returns: SendMessageResponse
+  stream:
+    type: async
+    module: a2a_protocol.host_agent_adk.host.agent
+    args: [self, query, session_id]
+    params:
+      returns: AsyncIterable[dict]
+
+variables:
+  HOST_OVERRIDE:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [a2a_protocol.researcher_agent_crewai.__main__]
+  OPENAI_API_KEY:
+    type: env
+    params:
+      caller: [os.getenv]
+      path: [a2a_protocol.researcher_agent_crewai.__main__]
